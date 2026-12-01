@@ -1,0 +1,1629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little World for My One and Only Cutie Patootie ♡</title>
+
+<style>
+
+.secret-pic-section {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.secret-pic-box {
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.secret-pic-box p {
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.secret-pic-box button {
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 25px;
+    background: #ff8fab;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.secret-pic-box button:hover {
+    transform: scale(1.08);
+    background: #ff6f9c;
+}
+
+#secretCountdown {
+    font-size: 55px;
+    color: #ff6f9c;
+    margin: 20px;
+}
+
+#secretPicture {
+    display: none;
+    width: 100%;
+    max-width: 350px;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 20px auto;
+}
+
+#secretMessage {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #fff8f5;
+    color: #684c50;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: #bd7889;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+
+/* LANDING PAGE */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        #fff0f2,
+        #fff8f0,
+        #fce4ec
+    );
+}
+
+.hero .small {
+    letter-spacing: 4px;
+    font-size: 0.8rem;
+    color: #b77b88;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 550px;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    background: #c77d91;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #a95e75;
+    transform: translateY(-3px);
+}
+
+.heart {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+
+/* THINGS I LOVE */
+
+.love-section {
+    background: #fffdfb;
+}
+
+.love-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 950px;
+    margin: 40px auto 0;
+}
+
+.love-card {
+    background: #fff0f2;
+    padding: 30px 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.love-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #e9c7ce;
+}
+
+.love-card .emoji {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.love-card h3 {
+    margin-bottom: 10px;
+}
+
+
+/* SECRET MESSAGES */
+
+.secret-section {
+    background: #fcecf0;
+}
+
+.secret-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.secret-card {
+    background: #fffaf8;
+    border-radius: 18px;
+    padding: 25px 15px;
+    cursor: pointer;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.secret-card:hover {
+    transform: scale(1.04);
+}
+
+.secret-card p {
+    display: none;
+    margin-top: 12px;
+}
+
+.secret-card.open p {
+    display: block;
+}
+
+.secret-card.open h3 {
+    color: #a95e75;
+}
+
+
+/* SPECIAL AUDIO SECTION */
+
+.special-section {
+    background: linear-gradient(
+        135deg,
+        #fff8f0,
+        #fce4ec,
+        #fff0f2
+    );
+}
+
+.special-box {
+    max-width: 550px;
+    margin: 35px auto 0;
+    padding: 40px 25px;
+    background: #fffaf8;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px #e9c7ce;
+}
+
+.special-emoji {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.special-box h3 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.special-box p {
+    margin-bottom: 25px;
+}
+
+.special-prompt {
+    display: none;
+    margin-top: 25px;
+    padding: 25px 15px;
+    background: #fff0f2;
+    border-radius: 18px;
+    animation: appear 0.5s ease;
+}
+
+.special-prompt h3 {
+    margin-bottom: 20px;
+}
+
+.special-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.special-buttons button {
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.yes-button {
+    background: #c77d91;
+    color: white;
+}
+
+.yes-button:hover {
+    background: #a95e75;
+    transform: translateY(-3px);
+}
+
+.no-button {
+    background: #f1dce1;
+    color: #684c50;
+}
+
+.no-button:hover {
+    background: #e9c1cc;
+    transform: translateY(-3px);
+}
+
+.special-result {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.15rem;
+    color: #bd7889;
+    font-weight: bold;
+    animation: appear 0.5s ease;
+}
+
+
+/* FUTURE PLANS */
+
+.future-section {
+    background: #fffdfb;
+}
+
+.future-list {
+    max-width: 600px;
+    margin: 35px auto 0;
+    text-align: left;
+}
+
+.future-item {
+    background: #fff0f2;
+    padding: 18px 22px;
+    margin: 15px 0;
+    border-radius: 15px;
+    font-size: 1.05rem;
+}
+
+
+/* MUSIC SECTION */
+
+.playlist {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.song {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin: 12px 0;
+    background: #fff0f2;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.song:hover {
+    transform: translateX(5px);
+    background: #fce4ea;
+}
+
+.song h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.song p {
+    font-size: 0.85rem;
+    color: #98777d;
+}
+
+.song button {
+    background: #c77d91;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.song button:hover {
+    background: #a95e75;
+}
+
+.music-box {
+    background: #fffaf8;
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 35px 25px;
+    border-radius: 25px;
+}
+
+.music-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e5bfc9;
+    border-radius: 12px;
+    margin: 20px 0;
+    font-size: 1rem;
+}
+
+
+/* COUNTDOWN */
+
+.countdown-section {
+    background: #fffdfb;
+}
+
+.countdown-box {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 35px 20px;
+    background: #fff0f2;
+    border-radius: 25px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.time-box {
+    background: white;
+    padding: 18px;
+    min-width: 85px;
+    border-radius: 15px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 1.8rem;
+    color: #bd7889;
+}
+
+.time-box span {
+    font-size: 0.8rem;
+}
+
+input[type="datetime-local"] {
+    padding: 12px;
+    border: 1px solid #e5bfc9;
+    border-radius: 10px;
+    margin: 12px;
+    max-width: 100%;
+}
+
+
+/* QUIZ */
+
+.quiz-section {
+    background: #fcecf0;
+}
+
+.quiz-box {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fffaf8;
+    padding: 35px 25px;
+    border-radius: 25px;
+}
+
+.quiz-box button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #fce4ea;
+    color: #684c50;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.quiz-box button:hover {
+    background: #e9c1cc;
+}
+
+#quiz-result {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #bd7889;
+}
+
+
+/* FINAL SURPRISE */
+
+.surprise-section {
+    background: linear-gradient(
+        135deg,
+        #fff0f2,
+        #fff8f0
+    );
+    min-height: 65vh;
+}
+
+.surprise-message {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    line-height: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #bd7889;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9rem;
+}
+
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- LANDING PAGE -->
+
+<section class="hero">
+
+    <div class="heart">♡</div>
+
+    <p class="small">A LITTLE SOMETHING FOR MY SPECIAL BABY</p>
+
+    <h1>For Elhaam ♡</h1>
+
+    <p>
+        I made you a little corner of the internet.
+        A place filled with memories, little surprises,
+        and a few things I want you to know.
+    </p>
+
+    <button class="main-button"
+    onclick="document.getElementById('love').scrollIntoView()">
+        Enter our little world ♡
+    </button>
+
+</section>
+
+
+<!-- THINGS I LOVE ABOUT YOU -->
+
+<section class="love-section" id="love">
+
+    <h2>Little things I love about you</h2>
+
+    <p>Some of the countless reasons you mean so much to me.</p>
+
+    <div class="love-grid">
+
+        <div class="love-card">
+            <div class="emoji">♡</div>
+            <h3>Your eyes and every other part of you</h3>
+            <p>I'm head over heels for you. You are drop dead gorgeous.</p>
+        </div>
+
+        <div class="love-card">
+            <div class="emoji">☁️</div>
+            <h3>Your voice</h3>
+            <p>Every word that comes out of your mouth, and every laugh, makes my day.</p>
+        </div>
+
+        <div class="love-card">
+            <div class="emoji">🌷</div>
+            <h3>Your care</h3>
+            <p>You're very caring and you treat me like your baby.</p>
+        </div>
+
+        <div class="love-card">
+            <div class="emoji">✨</div>
+            <h3>Your smile</h3>
+            <p>It makes me smile too, somehow. I love it.</p>
+        </div>
+
+        <div class="love-card">
+            <div class="emoji">🧸</div>
+            <h3>The way you text</h3>
+            <p>I swear it's so freaking adorable my love, every message you send has my heartrate increasing.</p>
+        </div>
+
+        <div class="love-card">
+            <div class="emoji">💗</div>
+            <h3>You</h3>
+            <p>I love you. Just you. Everything about you.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECRET MESSAGES -->
+
+<section class="secret-section">
+
+    <h2>Little secrets ♡</h2>
+
+    <p>Tap each card. I've recorded something for you.</p>
+
+    <div class="secret-grid">
+
+        <div class="secret-card"
+             onclick="playVoice('miss-you.mp3', this)">
+            <h3>♡ Open when you miss me</h3>
+            <p>Tap to hear my voice ♡</p>
+        </div>
+
+        <div class="secret-card"
+             onclick="playVoice('sad.mp3', this)">
+            <h3>♡ Open when you're sad</h3>
+            <p>Tap to hear my voice ♡</p>
+        </div>
+
+        <div class="secret-card"
+             onclick="playVoice('bored.mp3', this)">
+            <h3>♡ Open when you're bored</h3>
+            <p>Tap to hear my voice ♡</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SOMETHING SPECIAL
+========================= -->
+
+<section class="special-section">
+
+    <h2>Something special for you ♡</h2>
+
+    <p>I've made something and I have a feeling you're gonna love it.</p>
+
+    <div class="special-box">
+
+        <div class="special-emoji">🎀</div>
+
+        <h3>A little surprise...</h3>
+
+        <p>
+            Click this to hear something special I made for you.
+        </p>
+
+        <button class="main-button" onclick="showSpecialPrompt()">
+            Click here ♡
+        </button>
+
+        <!-- YES / NO QUESTION -->
+
+        <div class="special-prompt" id="specialPrompt">
+
+            <h3>Are u sure u wanna hear it? ♡</h3>
+
+            <div class="special-buttons">
+
+                <button class="yes-button" onclick="playSpecialAudio()">
+                    Yes ♡
+                </button>
+
+                <button class="no-button" onclick="declineSpecialAudio()">
+                    No
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RESULT MESSAGE -->
+
+        <div class="special-result" id="specialResult"></div>
+
+    </div>
+
+</section>
+
+
+<!-- FUTURE PLANS -->
+
+<section class="future-section">
+
+    <h2>Someday, hopefully...</h2>
+
+    <p>A few little dreams for the future.</p>
+
+    <div class="future-list">
+
+        <div class="future-item">♡ Finally meeting in person</div>
+
+        <div class="future-item">♡ Going on our first proper date</div>
+
+        <div class="future-item">♡ Exploring new places together</div>
+
+        <div class="future-item">♡ Taking a million pictures</div>
+
+        <div class="future-item">♡ Watching animes and movies</div>
+
+        <div class="future-item">♡ Having fun on bed</div>
+
+        <div class="future-item">♡ Kissing you everywhere</div>
+
+        <div class="future-item">♡ Hugging you so freaking tight, that i feel every tiny part of your bare skin</div>
+
+        <div class="future-item">♡ Spending quiet moments together</div>
+
+        <div class="future-item">♡ Talking about the most random shi</div>
+
+        <div class="future-item">♡ Making countless memories</div>
+
+        <div class="future-item">♡ Going on vacationss</div>
+
+        <div class="future-item">♡ Tangling you</div>
+
+    </div>
+
+</section>
+
+
+<!-- MUSIC PLAYLIST -->
+
+<section class="music-section">
+
+    <h2>Songs that remind me of you ♡</h2>
+
+    <p>A little collection of the songs that you played on your Insta notes this year.</p>
+
+    <div class="music-box">
+
+        <div style="font-size:3rem;">🎧</div>
+
+        <h3>Your little playlist ♡</h3>
+
+        <div class="playlist">
+
+            <div class="song">
+                <div>
+                    <h3>I Like Me Better</h3>
+                    <p>Lauv</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=a7fzkqLozwA&pp=ygUQaSBsaWtlIG1lIGJldHRlcg%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>White Keys</h3>
+                    <p>Dominic Fike</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=75qIYkMUGVE&pp=ygUad2hpdGUga2V5cyBieSBkb21pbmljIGZpa2U%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>BabyDoll</h3>
+                    <p>Dominic Fike</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=pTmwTQrY3Ts&pp=ygUZYmFieSBkb2xsIGJ5IGRvbWluaWMgZmlrZQ%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Darkhaast</h3>
+                    <p>Arijit Singh</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=e8TvhwwWBdY&pp=ygUKZGFya2hhYXN0IA%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>505</h3>
+                    <p>Arctic Monkeys</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=CKI8iQTgZKU&pp=ygUVNTA1IGJ5IGFyY3RvYyBtb21rZXlz')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Heatwaves</h3>
+                    <p>Glass Animals</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=rfTgO9rpqck&pp=ygUJaGVhdHdhdmVz')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Abhi Na Jaao Chhod Kar</h3>
+                    <p>Asha Bhosle</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=mfEQgoVi7P4&pp=ygUVYWJoaSBuYSBqYW8gY2hob2Qga2Fy')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Aarzu</h3>
+                    <p>Asim Azhar</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=vphuUMghMfE&pp=ygUQYWFyenUgYXNpbSBhemhhcg%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Jane Woh Kaise Log </h3>
+                    <p>Hemant Kumar</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=VDUwFJGdmQk&pp=ygURd29oIGthaXNlIGxvZyB0aGU%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Sheher Tera</h3>
+                    <p>Rishabh Vyas</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=eh0oDTZyQ-E&pp=ygULc2hlaGVyIHRlcmE%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Lover Girl</h3>
+                    <p>Laufey</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=o2qOzNxJixE&pp=ygUKbG92ZXIgZ2lybNIHCQlGCAGHKiGM7w%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>BAARISHEIN</h3>
+                    <p>Anuv Jein</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=NLKwRW2y-sg&pp=ygUTYW51diBqYWluYmFhcmlzaGVpbg%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Alfaaz</h3>
+                    <p>Hamza Malik</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=ylZmxsL-GG8&pp=ygUHYWwgZmFheg%3D%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Theher Ja</h3>
+                    <p>Garvit-Priyansh</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=J8XQJmRPD3w&pp=ygUJdGhlaGVyIGph')">
+                    ▶ Play
+                </button>
+            </div>
+
+            <div class="song">
+                <div>
+                    <h3>Pachtaoge</h3>
+                    <p>Arijit Singh</p>
+                </div>
+                <button onclick="playSong('https://www.youtube.com/watch?v=PVxc5mIHVuQ&pp=ygUOamFhbmkgdmUgc29uZ3M%3D')">
+                    ▶ Play
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="secret-pic-section">
+
+    <h2>A Little Secret For You ♡</h2>
+
+    <div class="secret-pic-box">
+
+        <p id="secretQuestion">
+            Do you want a secret pic of mine you've been waiting so long for?
+        </p>
+
+        <div id="secretButtons">
+            <button onclick="startSecretReveal()">Yes ♡</button>
+            <button onclick="firstSecretNo()">No 😭</button>
+        </div>
+
+        <h1 id="secretCountdown"></h1>
+
+        <img id="secretPicture" src="" alt="Your secret surprise">
+        <p id="secretPicPS" style="display: none;">
+    PS - Im sending this to u only coz u wanted it so bad and i hope itll make u happy. Trust me next year ill send you a better pic with actual biceps ♡
+</p>
+
+        <p id="secretMessage"></p>
+
+        <div id="againButtons" style="display: none;">
+            <button onclick="startSecondReveal()">Yes!!</button>
+            <button onclick="secondSecretNo()">No</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FIRST MEETING COUNTDOWN -->
+
+<section class="countdown-section">
+
+    <h2>Since The Day We First Met ♡</h2>
+    <p>February 15th, 2025</p>
+
+    <div class="countdown">
+        <div>
+            <span id="daysMet">0</span>
+            <p>Days</p>
+        </div>
+        <div>
+            <span id="hoursMet">0</span>
+            <p>Hours</p>
+        </div>
+        <div>
+            <span id="minutesMet">0</span>
+            <p>Minutes</p>
+        </div>
+        <div>
+            <span id="secondsMet">0</span>
+            <p>Seconds</p>
+        </div>
+    </div>
+
+    <p>And I'm so glad that day happened ♡</p>
+
+
+    <h2 style="margin-top: 45px;">Since We Became Us ♡</h2>
+    <p>December 1st, 2025</p>
+
+    <div class="countdown">
+        <div>
+            <span id="daysDating">0</span>
+            <p>Days</p>
+        </div>
+        <div>
+            <span id="hoursDating">0</span>
+            <p>Hours</p>
+        </div>
+        <div>
+            <span id="minutesDating">0</span>
+            <p>Minutes</p>
+        </div>
+        <div>
+            <span id="secondsDating">0</span>
+            <p>Seconds</p>
+        </div>
+    </div>
+
+    <p>My favourite chapter began here ♡</p>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section class="surprise-section">
+
+    <h2>One last thing...</h2>
+
+    <p>There's something I've been saving just for you.</p>
+
+    <br>
+
+    <button class="main-button" onclick="revealSurprise()">
+        Open your final surprise ♡
+    </button>
+
+    <div class="surprise-message" id="surprise">
+
+        <h2>My favourite person ♡</h2>
+
+        <p>
+            Babe, i just wanted to say thank you. Thank you for everything.
+            I never expected to even meet you ever that day, and never in
+            a million years did i think we would become what we are. I never
+            thought you would actually love me this way and want to marry me.
+            But wallahi i am so glad you do, and i love you just as much. 
+            I pray that both of us go through every stage in life together,
+            and meet in jannah, and that no matter what happens, we'll be 
+            there for each other. Always, forever. No matter what. Ameen.
+            And I hope that we stay each others, for eternity, in a world
+            with just me, and you, nobody else. I love you so damn much Elhaam
+            you have no idea. You mean everything to me. You're my absolute
+            everything and I will do everything in my power to make sure we
+            get married. I promise. Pinky promise. And i'm here for you in 
+            every situation. If you need anything, i'm just one text away.
+            I'll always, always love you
+            baby. And i'm staying. forever.
+
+            Happy Anniversary Meri Jaan, looking forward to putting it in you.
+
+        <h2 style="margin-top:25px;">Always, ♡</h2>
+
+    </div>
+
+</section>
+
+
+<footer>
+    Made with love, just for Elhaam ♡
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* =========================
+   BACKGROUND MUSIC SYSTEM
+========================= */
+
+const bgMusic = document.getElementById("bgMusic");
+
+let musicStarted = false;
+
+function startBackgroundMusic() {
+
+    if (document.hidden) return;
+
+    // Do not overlap with another audio
+    if (currentAudio && !currentAudio.paused) return;
+
+    bgMusic.play().catch(error => {
+        console.log("Background music waiting for interaction:", error);
+    });
+
+}
+
+function stopBackgroundMusic() {
+    bgMusic.pause();
+}
+
+
+// Start music after first interaction
+
+document.addEventListener("click", function() {
+
+    if (!musicStarted) {
+        musicStarted = true;
+        startBackgroundMusic();
+    }
+
+}, true);
+
+
+// Stop music when she leaves the tab
+
+document.addEventListener("visibilitychange", function() {
+
+    if (document.hidden) {
+
+        stopBackgroundMusic();
+
+    } else {
+
+        startBackgroundMusic();
+
+    }
+
+});
+
+
+/* =========================
+   SECRET MESSAGE CARDS
+========================= */
+
+let currentAudio = null;
+let currentCard = null;
+
+
+function playVoice(filename, card) {
+
+    // Stop background music
+    stopBackgroundMusic();
+
+    // Stop previous recording
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    // If same card is clicked, stop playback
+    if (currentCard === card) {
+
+        currentAudio = null;
+        currentCard = null;
+
+        card.classList.remove("open");
+
+        startBackgroundMusic();
+
+        return;
+    }
+
+    // Reset all cards
+    document.querySelectorAll(".secret-card").forEach(c => {
+        c.classList.remove("open");
+    });
+
+    // Create audio
+    const audio = new Audio();
+
+    audio.src = filename;
+    audio.preload = "auto";
+
+    currentAudio = audio;
+    currentCard = card;
+
+    card.classList.add("open");
+
+    // Play recording
+    audio.play().catch(error => {
+
+        console.error("Playback failed:", error);
+
+        alert("Couldn't play the recording. Check the audio filename and browser console.");
+
+        card.classList.remove("open");
+
+        if (currentAudio === audio) {
+            currentAudio = null;
+            currentCard = null;
+            startBackgroundMusic();
+        }
+
+    });
+
+    // Handle loading errors
+    audio.onerror = function() {
+
+        console.error("Audio loading error:", audio.error);
+        console.error("Audio path:", audio.src);
+
+        if (currentAudio === audio) {
+
+            card.classList.remove("open");
+
+            currentAudio = null;
+            currentCard = null;
+
+            startBackgroundMusic();
+
+        }
+
+    };
+
+    // When recording finishes
+    audio.onended = function() {
+
+        card.classList.remove("open");
+
+        if (currentAudio === audio) {
+
+            currentAudio = null;
+            currentCard = null;
+
+            startBackgroundMusic();
+
+        }
+
+    };
+
+}
+
+
+/* =========================
+   SPECIAL AUDIO SURPRISE
+========================= */
+
+
+// Show the confirmation question
+
+function showSpecialPrompt() {
+
+    document.getElementById("specialPrompt").style.display = "block";
+
+    document.getElementById("specialResult").style.display = "none";
+
+}
+
+
+// If she clicks NO
+
+function declineSpecialAudio() {
+
+    // Stop any currently playing special audio
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+    }
+
+    // Reset voice cards
+    document.querySelectorAll(".secret-card").forEach(card => {
+        card.classList.remove("open");
+    });
+
+    currentCard = null;
+
+    // Hide the question
+    document.getElementById("specialPrompt").style.display = "none";
+
+    // Show message
+    const result = document.getElementById("specialResult");
+
+    result.innerText = "Aw man oki 😭";
+
+    result.style.display = "block";
+
+    // Resume background music
+    startBackgroundMusic();
+
+}
+
+
+// If she clicks YES
+
+function playSpecialAudio() {
+
+    // Stop background music
+    stopBackgroundMusic();
+
+    // Stop any previously playing audio
+    if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    // Reset voice cards
+    document.querySelectorAll(".secret-card").forEach(card => {
+        card.classList.remove("open");
+    });
+
+    currentCard = null;
+
+    // Hide question
+    document.getElementById("specialPrompt").style.display = "none";
+
+    // Hide previous result
+    document.getElementById("specialResult").style.display = "none";
+
+    // Create special audio
+    const audio = new Audio("songnew.mp3");
+
+    audio.preload = "auto";
+
+    currentAudio = audio;
+
+    // Play special recording
+    audio.play().catch(error => {
+
+        console.error("Special audio playback failed:", error);
+
+        alert("Couldn't play songnew.mp3. Check that the file is in the correct folder.");
+
+        if (currentAudio === audio) {
+            currentAudio = null;
+            startBackgroundMusic();
+        }
+
+    });
+
+    // Handle loading errors
+    audio.onerror = function() {
+
+        console.error("Could not load songnew.mp3");
+
+        if (currentAudio === audio) {
+            currentAudio = null;
+            startBackgroundMusic();
+        }
+
+    };
+
+    // Resume background music after special audio finishes
+    audio.onended = function() {
+
+        if (currentAudio === audio) {
+
+            currentAudio = null;
+
+            startBackgroundMusic();
+
+        }
+
+    };
+
+}
+
+
+/* =========================
+   MUSIC PLAYLIST
+========================= */
+
+function playSong(url) {
+    window.open(url, "_blank");
+}
+
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+// Both dates are in Sri Lankan time (UTC+5:30)
+
+const firstMet = new Date("2025-02-15T19:34:00+05:30");
+
+const startedDating = new Date("2025-12-01T10:00:00+05:30");
+
+
+function calculateTime(startDate, prefix) {
+
+    const now = new Date();
+
+    let difference = now - startDate;
+
+    if (difference < 0) difference = 0;
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days" + prefix).textContent = days;
+    document.getElementById("hours" + prefix).textContent = hours;
+    document.getElementById("minutes" + prefix).textContent = minutes;
+    document.getElementById("seconds" + prefix).textContent = seconds;
+}
+
+
+function updateCountdowns() {
+
+    calculateTime(firstMet, "Met");
+    calculateTime(startedDating, "Dating");
+
+}
+
+
+updateCountdowns();
+
+setInterval(updateCountdowns, 1000);
+
+/* =========================
+   QUIZ
+========================= */
+
+const questions = [
+
+    {
+        question: "How did our story begin?",
+        answers: [
+            "Through anime recommendations",
+            "Through a random phone call",
+            "Through a school project"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "What makes our conversations special?",
+        answers: [
+            "They're always predictable",
+            "Even random topics become interesting",
+            "We never talk"
+        ],
+        correct: 1
+    },
+
+    {
+        question: "What are we looking forward to most?",
+        answers: [
+            "Our first meeting",
+            "Doing homework",
+            "Watching the news"
+        ],
+        correct: 0
+    }
+
+];
+
+let currentQuestion = 0;
+let answered = false;
+
+
+let secretTimer;
+
+function startSecretReveal() {
+    document.getElementById("secretButtons").style.display = "none";
+    document.getElementById("secretQuestion").style.display = "none";
+    document.getElementById("secretMessage").textContent = "";
+
+    revealSecretPicture("secret1.jpg", false);
+}
+
+
+function startSecondReveal() {
+    document.getElementById("againButtons").style.display = "none";
+    document.getElementById("secretMessage").textContent = "";
+
+    revealSecretPicture("secret2.jpg", true);
+}
+
+
+function revealSecretPicture(filename, isSecond) {
+
+    const countdown = document.getElementById("secretCountdown");
+    const picture = document.getElementById("secretPicture");
+
+    picture.style.display = "none";
+
+    let count = 3;
+
+    countdown.textContent = count;
+
+    secretTimer = setInterval(() => {
+
+        count--;
+
+        if (count > 0) {
+            countdown.textContent = count;
+        } else {
+            clearInterval(secretTimer);
+
+            countdown.textContent = "";
+
+            picture.src = filename;
+picture.style.display = "block";
+
+document.getElementById("secretPicPS").style.display = "block";
+
+
+            setTimeout(() => {
+
+                picture.style.display = "none";
+document.getElementById("secretPicPS").style.display = "none";
+
+                if (isSecond) {
+                    document.getElementById("secretMessage").textContent =
+                        "That's your second surprise ♡";
+                } else {
+                    document.getElementById("secretMessage").textContent =
+                        "Uh oh, it went away! Do you want it again?";
+
+                    document.getElementById("againButtons").style.display = "block";
+                }
+
+            }, 5000);
+        }
+
+    }, 1000);
+}
+
+
+function firstSecretNo() {
+
+    document.getElementById("secretQuestion").style.display = "none";
+    document.getElementById("secretButtons").style.display = "none";
+
+    document.getElementById("secretMessage").textContent = "😭";
+
+}
+
+
+function secondSecretNo() {
+
+    document.getElementById("againButtons").style.display = "none";
+
+    document.getElementById("secretMessage").textContent =
+        "Oh damn, you don't want it huh 😭";
+
+}
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+function revealSurprise() {
+
+    const message = document.getElementById("surprise");
+
+    message.style.display = "block";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("floating-heart");
+
+    heart.innerText = ["♡", "♥", "💗", "🌸"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+
+}
+
+setInterval(createHeart, 1200);
+
+
+</script>
+
+</body>
+</html>
